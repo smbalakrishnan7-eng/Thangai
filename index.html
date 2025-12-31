@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy New Year My Dear Kulandhai </title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti"></script>
+
+<script>
+let i = 0;
+const msgs = [
+  `<h2>Happy New Year, Thangamaile 🤍</h2><p>You are my world. I wanted to start the year telling you that.</p>`,
+  `<div class='c'><p>Thangameeeeh, I'm sorry for every time I spoke without thinking. You never deserved a single harsh word.</p></div>`,
+  `<h3>Vairamee 🌸</h3><p>You always make others feel safe, but I know you don't always feel that safety yourself. I wish I could hug your heart and tell it to calm down.</p>`,
+  `<div class='c'><p>Papa ☕ 2025 was brighter because of you. 2026 will shine because you walk into it.</p></div>`,
+  `<h3>Pattuh 🎀</h3><p>You are not a burden. You are the soft music playing in the background of everyone’s best memories.</p>`,
+  `<div class='c'><p>Chlamee 🌟 I see you. I really do. Even when you stay silent, your presence speaks love.</p></div>`,
+  `<h3>Ammu 🍬</h3><p>You are the lucky charm of our home. Not because you try to be, but because your soul carries that magic naturally.</p>`,
+  `<div class='c'><p>Aassa Rasathi 🌼 If love had a human form, I would proudly point to you.</p></div>`,
+  `<h3>Alagu Chelmaeee 🌈</h3><p>You made my life better in ways you’ll never realize. You changed me gently, quietly, beautifully.</p>`,
+  `<div class='c'><p>AmmuKutty 😌 Thank you for forgiving me faster than I deserved. Thank you for loving deeper than I ever asked.</p></div>`,
+  `<h3>Aassa Rasathi 🌺</h3><p>I wish you could see yourself the way I see you as irreplaceable, loved, strong, stunning, soulful.</p>`,
+  `<div class='c'><p>AmmuKuttiyeee 💝 You are not “too much.” You are not “heavy.” You are not “burden.” You are my blessing.</p></div>`,
+  `<h3>AmmuKutty 🌼</h3><p>2026 should give you back every ounce of love you gave the world without keeping count.</p>`,
+  `<div class='c'><p>Appeehhh 💖 I’ll always be there for you. Not because it sounds poetic, but because it’s my truth.</p></div>`,
+  `<h1>Happy 2026, Papa 🤍</h1><p>You are my love. My sister. My safe place. My soul’s favorite person.</p>`
+];
+
+const effects = [
+  () => confetti({particleCount:80, spread:70}),
+  () => document.body.style.background = "#ffdde1",
+  () => confetti({particleCount:50, origin:{y:0.8}}),
+  () => document.getElementById("content").style.transform="scale(1.04)",
+  () => document.body.style.background = "#d4fcff",
+  () => confetti({particleCount:40, spread:120}),
+  () => document.body.style.background = "#fff9c4",
+  () => confetti({particleCount:60, spread:40, origin:{x:0.2}}),
+  () => document.body.style.background = "#c8e6c9",
+  () => confetti({particleCount:30, origin:{x:0.9}}),
+  () => document.body.style.background = "#e1bee7",
+  () => confetti({particleCount:100, spread:140}),
+  () => document.body.style.background = "#b2ebf2",
+  () => confetti({particleCount:60, spread:100, origin:{y:0.6}}),
+  () => confetti({particleCount:150, spread:150})
+];
+
+function next(){
+  effects[i]();
+  document.getElementById("content").innerHTML = msgs[i];
+  i++;
+  if(i >= msgs.length){
+    document.getElementById("tap").style.display="none";
+    document.getElementById("final").style.display="block";
+  }
+}
+
+function end(){
+  confetti({particleCount:180, spread:160});
+  document.getElementById("out").innerHTML =
+  "<h2>My sister, my universe 🌍</h2><p>I love you forever, and I’m proud of you for surviving a whole year while carrying a heart that feels everything so deeply.</p><br><b>— Balakrishnan</b>";
+}
+</script>
+
+<style>
+body{
+  font-family: "Georgia", serif;
+  text-align:center;
+  padding:50px;
+  transition:0.5s;
+  background:#ffffff;
+}
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border-radius:10px;
+  border:2px solid #222;
+  background:#fff;
+  cursor:pointer;
+  margin-top:30px;
+}
+.c{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  margin:24px auto;
+  width:85%;
+  max-width:380px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.07);
+  animation:fade 0.7s;
+}
+h2, h3, h1{animation:fade 0.5s;}
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<h1>🎀 Happy New Year, Papa 🎀</h1>
+<p>Tap each step slowly, it’s full of love for you 💖</p>
+<button id="tap" onclick="next()">Touch for Surprise ✨</button>
+
+<div id="content"></div>
+
+<div id="final" style="display:none;margin-top:40px;">
+  <button onclick="end()">Final Surprise 🌟</button>
+  <div id="out"></div>
+</div>
+</body>
+</html>
